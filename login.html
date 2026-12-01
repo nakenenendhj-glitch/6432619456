@@ -31,19 +31,28 @@
       class="w-full mb-4 px-4 py-3 text-base border border-gray-300 rounded-md bg-white focus:outline-none focus:border-gray-400"
     />
 
-    <!-- Login Button -->
-    <button
-      id="loginBtn"
-      class="w-full bg-blue-600 text-white text-sm font-normal py-3 rounded-lg mb-4
-             transition active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed
-             flex items-center justify-center gap-2"
-    >
-      <span id="btnText">Log in</span>
-      <svg id="spinner" class="w-5 h-5 animate-spin hidden" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="10" stroke="white" stroke-width="4" fill="none" opacity="0.3"/>
-        <path d="M22 12a10 10 0 0 1-10 10" stroke="white" stroke-width="4" fill="none"/>
-      </svg>
-    </button>
+    <!-- Login Button --><button
+  id="loginBtn"
+  onclick="this.classList.toggle('is-loading')"
+  class="w-full bg-blue-600 text-white text-sm font-normal py-3 rounded-lg mb-4
+         transition active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed
+         flex items-center justify-center gap-2
+         [&.is-loading]:pointer-events-none [&.is-loading]:opacity-70"
+>
+  <!-- Default Text -->
+  <span class="[.is-loading_&]:hidden">Log in</span>
+  
+  <!-- Loading Text (Optional) -->
+  <span class="hidden [.is-loading_&]:inline">Logging in...</span>
+
+  <!-- Spinner (Hidden by default, shown when .is-loading is present) -->
+  <svg class="w-5 h-5 animate-spin hidden [.is-loading_&]:block" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" stroke="white" stroke-width="4" fill="none" opacity="0.3"/>
+    <path d="M22 12a10 10 0 0 1-10 10" stroke="white" stroke-width="4" fill="none"/>
+  </svg>
+</button>
+
+   
 
     <!-- Error Message - below button -->
     <div id="errorMsg" class="text-red-500 text-sm mb-6 hidden text-center">
